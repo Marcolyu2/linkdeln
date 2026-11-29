@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mingrui Lyu</title>
+<meta name="description" content="Personal research site for Mingrui Lyu, PhD candidate in Fiber and Polymer Science at NC State University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F6F9;
+  --fg: #141A2C;
+  --muted: #586078;
+  --line: #D9DEE8;
+  --accent: #34439E;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3E7F7;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1220;
+    --fg: #E7EAF4;
+    --muted: #9AA3BC;
+    --line: #242B42;
+    --accent: #98A4FF;
+    --accent-ink: #0E1220;
+    --accent-soft: #1B2246;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1220;
+  --fg: #E7EAF4;
+  --muted: #9AA3BC;
+  --line: #242B42;
+  --accent: #98A4FF;
+  --accent-ink: #0E1220;
+  --accent-soft: #1B2246;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-block: 20px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+.bar nav a { color: var(--muted); text-decoration: none; padding-block: 4px; }
+.bar nav a:hover { color: var(--fg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 32px 56px; align-items: center; padding-block: 40px 56px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 7vw, 68px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance; }
+.lede { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 54ch; margin: 0 0 28px; }
+.lede strong { color: var(--fg); font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; font-family: inherit; }
+.btn:hover { border-color: var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.figure { margin: 0; justify-self: center; width: 100%; max-width: 400px; }
+#yarn { display: block; width: 100%; aspect-ratio: 5 / 6; }
+
+.sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 40px; padding-block: 48px; border-top: 1px solid var(--line); }
+.sec > h2 { font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
+.topic + .topic { margin-top: 36px; }
+.topic p { margin: 0; max-width: 62ch; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tags li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--fg); }
+
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pub { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 16px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.pub:first-child { padding-top: 0; }
+.pub:last-child { border-bottom: 0; }
+.pub .yr { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; padding-top: 2px; }
+.pub .ttl { font-weight: 600; line-height: 1.4; margin: 0 0 4px; }
+.pub .au, .pub .jr { margin: 0; font-size: 14px; color: var(--muted); }
+.pub .au b { color: var(--fg); font-weight: 600; }
+.pub .jr em { font-style: italic; color: var(--fg); }
+.pub .cite { display: inline-block; margin-left: 10px; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { margin: 20px 0 0; font-size: 13px; color: var(--muted); }
+
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 16px; padding-block: 10px; }
+.rows .when { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; padding-top: 2px; }
+.rows .what { font-weight: 600; margin: 0; }
+.rows .where { margin: 0; font-size: 14px; color: var(--muted); }
+.group + .group { margin-top: 32px; }
+.group > h3 { font-size: 16px; margin-bottom: 4px; color: var(--muted); font-weight: 600; }
+
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 12px; }
+.mail code { font-family: var(--font-display); font-size: clamp(20px, 4vw, 28px); font-weight: 600; letter-spacing: -0.01em; user-select: all; overflow-wrap: anywhere; }
+.copied { font-size: 13px; color: var(--accent); min-height: 1.4em; margin: 0; }
+.where-line { color: var(--muted); margin: 0; }
+
+footer .wrap { padding-block: 28px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 24px 40px; }
+  .figure { max-width: 300px; justify-self: start; }
+  .sec { grid-template-columns: minmax(0, 1fr); padding-block: 36px; }
+  .sec > h2 { margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .pub { grid-template-columns: minmax(0, 1fr); }
+  .pub .yr { margin-bottom: 2px; }
+  .rows li { grid-template-columns: minmax(0, 1fr); }
+  .rows .when { margin-bottom: 2px; }
+  .lede { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar" id="top">
+    <a class="brand" href="#top">Mingrui Lyu</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">PhD candidate, Fiber and Polymer Science</p>
+      <h1>How fibers become yarn, and how fabrics can sense.</h1>
+      <p class="lede">I am at NC State University’s Wilson College of Textiles, advised by Dr. Rong Yin. I study <strong>how to spin stronger yarns</strong> and, from earlier work in chemistry, how to build <strong>wearable sensors</strong> that keep working in sweat, wound fluid, and blood.</p>
+      <div class="actions">
+        <a class="btn primary" href="#publications">Read my papers</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <ul class="facts">
+        <li>9 peer-reviewed papers</li>
+        <li>200+ citations</li>
+        <li>Raleigh, North Carolina</li>
+      </ul>
+    </div>
+    <figure class="figure" aria-label="Animated drawing of fibers drawn through rollers, converging in a spinning triangle and twisting into yarn">
+      <canvas id="yarn" role="img" aria-label="Fibers leave a pair of drafting rollers, converge in a triangle, and twist into a yarn."></canvas>
+    </figure>
+  </div>
+
+  <section id="research">
+    <div class="wrap sec">
+      <h2>Research</h2>
+      <div>
+        <div class="topic">
+          <h3>Yarn formation and strength</h3>
+          <p>Where loose fibers meet and begin to twist, the spinning triangle decides how strong and even a yarn will be. I work on spinning routes that make multifunctional yarns, on ways to improve their properties, and on simulating how yarns form and behave.</p>
+          <ul class="tags"><li>Wet spinning</li><li>Spinning triangle</li><li>Yarn mechanics</li><li>Simulation</li></ul>
+        </div>
+        <div class="topic">
+          <h3>Water and natural fibers</h3>
+          <p>Natural fibers such as hemp can get stronger when wet. I study why, from the molecular scale up to the whole fiber, and how that behavior can be used in spinning.</p>
+          <ul class="tags"><li>Hemp and bast fibers</li><li>Multiscale mechanisms</li><li>Sustainable materials</li></ul>
+        </div>
+        <div class="topic">
+          <h3>Antifouling wearable sensors</h3>
+          <p>Sensors lose accuracy when proteins and cells stick to their surface. During my master’s I built electrochemical sensors with antifouling hydrogels, bacterial cellulose, and microneedle arrays to measure uric acid, tryptophan, cortisol, and involucrin in sweat, interstitial fluid, wound exudate, and blood.</p>
+          <ul class="tags"><li>Electrochemical biosensors</li><li>Hydrogels</li><li>Microneedles</li><li>Machine learning</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap sec">
+      <h2>Publications</h2>
+      <div>
+        <ol class="pubs">
+          <li class="pub"><span class="yr">2026</span><div>
+            <p class="ttl">Multiscale mechanisms of water-induced hemp fiber reinforcement</p>
+            <p class="au"><b>M. Lv</b>, H. V. Tafreshi, R. Yin</p>
+            <p class="jr"><em>Journal of Materials Science</em></p></div></li>
+          <li class="pub"><span class="yr">2026</span><div>
+            <p class="ttl">Antibacterial wound dressing enables reliable detection of uric acid in exudates</p>
+            <p class="au">B. Li, <b>M. Lv</b></p>
+            <p class="jr"><em>Electroanalysis</em> 38(3), e70129</p></div></li>
+          <li class="pub"><span class="yr">2026</span><div>
+            <p class="ttl">A robust nonfouling electrochemical biosensor with both filtering and antifouling strategies for cortisol detection in human blood<span class="cite">Cited by 8</span></p>
+            <p class="au">X. Qiao, R. Han, X. Xu, <b>M. Lv</b>, Y. Hou, X. Luo</p>
+            <p class="jr"><em>Chinese Chemical Letters</em> 37(3), 111598</p></div></li>
+          <li class="pub"><span class="yr">2025</span><div>
+            <p class="ttl">A wearable antifouling electrochemical sensor integrated with an antimicrobial microneedle array for uric acid detection in interstitial fluid<span class="cite">Cited by 39</span></p>
+            <p class="au"><b>M. Lv</b>, L. Wang, Y. Hou, X. Qiao, X. Luo</p>
+            <p class="jr"><em>Analytica Chimica Acta</em> 1339, 343610</p></div></li>
+          <li class="pub"><span class="yr">2025</span><div>
+            <p class="ttl">Machine learning assisted wearable antifouling sensor for reliable sweat analysis under dynamic conditions<span class="cite">Cited by 22</span></p>
+            <p class="au"><b>M. Lv</b>, X. Zeng, X. Zhang, W. Sun, X. Qiao</p>
+            <p class="jr"><em>Microchemical Journal</em> 218, 115182</p></div></li>
+          <li class="pub"><span class="yr">2025</span><div>
+            <p class="ttl">An electrochemical sensor with both antifouling and self-cleaning strategies for uric acid detection in sweat<span class="cite">Cited by 13</span></p>
+            <p class="au">Y. Hou, J. Li, M. Wang, <b>M. Lv</b>, X. Zeng, X. Qiao, X. Luo</p>
+            <p class="jr"><em>Analytica Chimica Acta</em> 344641</p></div></li>
+          <li class="pub"><span class="yr">2024</span><div>
+            <p class="ttl">An antifouling electrochemical biosensor based on oxidized bacterial cellulose and quaternized chitosan for reliable detection of involucrin in wound exudate<span class="cite">Cited by 23</span></p>
+            <p class="au"><b>M. Lv</b>, Y. Li, X. Qiao, X. Zeng, X. Luo</p>
+            <p class="jr"><em>Analytica Chimica Acta</em> 1316, 342821</p></div></li>
+          <li class="pub"><span class="yr">2024</span><div>
+            <p class="ttl">A stretchable wearable sensor with dual working electrodes for reliable detection of uric acid in sweat<span class="cite">Cited by 27</span></p>
+            <p class="au"><b>M. Lv</b>, X. Qiao, Y. Li, X. Zeng, X. Luo</p>
+            <p class="jr"><em>Analytica Chimica Acta</em> 1287, 342154</p></div></li>
+          <li class="pub"><span class="yr">2023</span><div>
+            <p class="ttl">An anti-fouling wearable molecular imprinting sensor based on semi-interpenetrating network hydrogel for the detection of tryptophan in sweat<span class="cite">Cited by 69</span></p>
+            <p class="au">Z. Xu, Y. Liu, <b>M. Lv</b>, X. Qiao, G. C. Fan, X. Luo</p>
+            <p class="jr"><em>Analytica Chimica Acta</em> 1283, 341948</p></div></li>
+        </ol>
+        <p class="note">Citation counts come from Google Scholar and change over time. Also listed there is a corrigendum to the microneedle paper.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap sec">
+      <h2>Background</h2>
+      <div>
+        <div class="group">
+          <h3>Education</h3>
+          <ul class="rows">
+            <li><span class="when">2025 – present</span><div><p class="what">PhD, Fiber and Polymer Science</p><p class="where">NC State University, Wilson College of Textiles</p></div></li>
+            <li><span class="when">2022 – 2025</span><div><p class="what">MS, Chemistry</p><p class="where">Qingdao University of Science and Technology</p></div></li>
+            <li><span class="when">2017 – 2021</span><div><p class="what">BE, Mechanical Engineering</p><p class="where">Qingdao University of Science and Technology</p></div></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Industry</h3>
+          <ul class="rows">
+            <li><span class="when">2021 – 2022</span><div><p class="what">Chemical technician, then raw materials purchasing</p><p class="where">Haike Group, Shandong. Worked on process optimization for a dimethyl carbonate unit.</p></div></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Recognition and service</h3>
+          <ul class="rows">
+            <li><span class="when">Master’s</span><div><p class="what">China National Scholarship</p></div></li>
+            <li><span class="when">Ongoing</span><div><p class="what">Peer reviewer, Frontiers in Sensors (Biosensors)</p></div></li>
+            <li><span class="when">Patent</span><div><p class="what">Invention disclosure on solution-assisted spinning to raise yarn strength</p><p class="where">NC State University</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap sec">
+      <h2>Contact</h2>
+      <div>
+        <p class="mail"><code id="addr">mlyu2@ncsu.edu</code><button class="btn" type="button" id="copy">Copy address</button></p>
+        <p class="copied" id="copied" role="status"></p>
+        <p class="where-line">I am happy to talk about yarn spinning, fiber-based sensors, postdoctoral positions, and collaborations.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Mingrui Lyu · Raleigh, NC</span>
+    <span>Updated November 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var addr = document.getElementById('addr');
+  function select() {
+    try { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    var text = addr.textContent;
+    var done = function () { out.textContent = 'Address copied.'; };
+    var fail = function () { select(); out.textContent = 'Address selected. Press copy on your keyboard.'; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fail); }
+      else { fail(); }
+    } catch (e) { fail(); }
+  });
+
+  var c = document.getElementById('yarn');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d');
+  var W = 0, H = 0, phase = 0, raf = 0;
+  var TAU = Math.PI * 2;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function palette() {
+    var s = getComputedStyle(document.documentElement);
+    return { fg: s.getPropertyValue('--fg').trim() || '#141A2C', accent: s.getPropertyValue('--accent').trim() || '#34439E', muted: s.getPropertyValue('--muted').trim() || '#586078' };
+  }
+
+  function resize() {
+    var r = c.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    if (!W || !H) return;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    var col = palette();
+    ctx.clearRect(0, 0, W, H);
+    var cx = W * 0.5, topY = H * 0.17, apexY = H * 0.5, endY = H * 0.94, R = W * 0.07;
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = col.muted;
+    var rw = W * 0.74, rx = cx - rw / 2;
+    ctx.fillRect(rx, topY - 14, rw, 5);
+    ctx.fillRect(rx, topY - 5, rw, 5);
+
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = col.fg;
+    var n = 36, i, t, x0;
+    for (i = 0; i < n; i++) {
+      t = i / (n - 1);
+      x0 = cx + (t - 0.5) * rw * 0.94;
+      ctx.globalAlpha = 0.28 + 0.22 * Math.abs(Math.sin(i * 1.7));
+      ctx.beginPath();
+      ctx.moveTo(x0, topY);
+      ctx.bezierCurveTo(x0, topY + (apexY - topY) * 0.5, cx + (x0 - cx) * 0.3, apexY - (apexY - topY) * 0.35, cx + (t - 0.5) * R * 0.9, apexY);
+      ctx.stroke();
+    }
+
+    var s, y, ang, nextAng, x, nx, depth, amp, nAmp, k = 6, step = 3;
+    ctx.strokeStyle = col.accent;
+    ctx.lineCap = 'round';
+    for (s = 0; s < k; s++) {
+      for (y = apexY; y < endY; y += step) {
+        amp = R * Math.min(1, 0.25 + (y - apexY) / 46);
+        nAmp = R * Math.min(1, 0.25 + (y + step - apexY) / 46);
+        ang = s * TAU / k + (y - apexY) * 0.055 - phase;
+        nextAng = s * TAU / k + (y + step - apexY) * 0.055 - phase;
+        x = cx + amp * Math.sin(ang);
+        nx = cx + nAmp * Math.sin(nextAng);
+        depth = (Math.cos(ang) + 1) / 2;
+        ctx.globalAlpha = 0.22 + 0.78 * depth;
+        ctx.lineWidth = 1.4 + 1.8 * depth;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, y + step); ctx.stroke();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = col.muted;
+    ctx.font = '12px Inter, system-ui, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText('drafting rollers', rx, topY - 28);
+    ctx.fillText('spinning triangle', Math.max(4, cx - W * 0.46), apexY - (apexY - topY) * 0.38);
+    ctx.fillText('twisted yarn', cx + R + 14, apexY + (endY - apexY) * 0.5);
+    ctx.globalAlpha = 1;
+  }
+
+  function loop() {
+    phase += 0.035;
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (!reduce && !raf) raf = requestAnimationFrame(loop); }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+  if (window.ResizeObserver) { new ResizeObserver(resize).observe(c); } else { window.addEventListener('resize', resize); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var redraw = function () { draw(); };
+    if (mq.addEventListener) mq.addEventListener('change', redraw);
+  }
+  new MutationObserver(function () { draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  resize();
+  start();
+})();
+</script>
+</body>
+</html>
